@@ -226,7 +226,7 @@ I wanted something minimal: a CLI I could run from the terminal, see who I'm ove
     slug: "vsdx-transformer",
     name: "Diagram Digitizer",
     tagline: "Converts workshop whiteboard photos into editable .vsdx diagrams using AI vision.",
-    status: "active",
+    status: "early-stage",
     gif: "https://media.giphy.com/media/p9WGfmQMEENR9zRmCO/giphy.gif",
     accent: {
       border: "border-indigo-500",
