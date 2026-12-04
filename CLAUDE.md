@@ -53,21 +53,27 @@ Update the hero section in `src/app/projects/[slug]/page.tsx` to render `<Image>
 
 ## Pending Before Go-Live
 - [ ] Update GitHub URL in `src/components/Footer.tsx` (search `YOUR_USERNAME`)
-- [ ] Add real domain to Cloudflare Pages
+- [x] Add real domain to Cloudflare Pages — live at `portfolio.yaelgou.com`
 - [ ] Review the "why" sections for the 5 professional projects — written from inferred context, may need editing
 - [ ] Add real screenshots to `public/screenshots/` when available
 
 ## Deployment (Cloudflare Pages)
-1. Push repo to GitHub
-2. Cloudflare Dashboard → Pages → Create project → Connect GitHub repo
-3. Build settings: build command `npm run build`, output directory `out`
-4. Add custom domain: `projects.yourdomain.com`
+Already configured. To deploy: commit and `git push` — Cloudflare Pages auto-builds from `main`.
+- Build command: `npm run build`
+- Output directory: `out`
+- Custom domain: `portfolio.yaelgou.com`
 
 ## Commands
 ```bash
 npm run dev      # dev server at localhost:3000
 npm run build    # static export to out/
 ```
+
+## Git / Deployment
+- Remote: `git@github.com:YaelGou/Portfolio.git` (SSH — no password prompts).
+- Push to `main` → Cloudflare Pages auto-builds and deploys.
+- Live domain: `portfolio.yaelgou.com` (subdomain root, **no** `basePath` in `next.config.ts`).
+- If switching to a path-based host (e.g. GitHub Pages project page), add `basePath: "/Portfolio"` back, otherwise leave it off.
 
 ## Progress
 
