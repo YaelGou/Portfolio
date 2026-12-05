@@ -487,6 +487,7 @@ I built this as an interactive guided module on the Clearer Thinking platform. I
     name: "Quote Creator Agent",
     tagline: "Turns a client-briefing PDF into a complete, template-based quote in about ten minutes.",
     status: "active",
+    gif: "https://media.giphy.com/media/3otOKv1Z6WUpYwHHwI/giphy.gif",
     accent: {
       border: "border-orange-500",
       bg: "bg-orange-900/30",
@@ -530,6 +531,7 @@ When the briefing doesn't say something the quote needs, the agent asks instead 
     name: "Business Development Radar",
     tagline: "Agent-driven market monitoring that makes business development proactive instead of an afterthought.",
     status: "active",
+    gif: "https://media.giphy.com/media/SRkjkPcYjyneR2aVpR/giphy.gif",
     accent: {
       border: "border-cyan-500",
       bg: "bg-cyan-900/30",
