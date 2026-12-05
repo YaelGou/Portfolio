@@ -6,10 +6,12 @@ const skills = [
   "Python", "TypeScript", "React", "Next.js", "Flask",
   "Supabase", "Claude API", "OpenAI", "Obsidian", "ChromaDB",
   "SQLite", "Expo", "React Native", "TailwindCSS", "Capacitor",
-  "Vite", "Zustand", "Airtable",
+  "Vite", "Zustand", "Airtable", "Langdock",
 ];
 
 const professionalSlugs = [
+  "quote-agent",
+  "bd-radar",
   "mv-app",
   "vsdx-transformer",
   "vsdx-translator",
@@ -19,11 +21,10 @@ const professionalSlugs = [
 ];
 
 const personalSlugs = [
+  "rhythm-of-life",
   "karaoke-brain",
   "conflict-soup",
   "journaling",
-  "friend-crm",
-  "cyclic-life",
   "finance-dashboard",
 ];
 

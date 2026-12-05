@@ -26,8 +26,10 @@ Yael's personal portfolio site. A static Next.js 16 site deployed to Cloudflare 
 | karaoke-brain | Karaoke Brain | violet-700 | Active |
 | mv-app | Retention Intelligence | teal-700 | Active |
 | journaling | Lifebook Journaling System | amber-800 | Active |
-| cyclic-life | Cyclic Life | pink-700 | In Progress |
-| friend-crm | Friend Reconnection CRM | slate-500 | Active |
+| rhythm-of-life | Rhythm of Life | pink-700 | Active |
+| quote-agent | Quote Creator Agent | orange-700 | Active |
+| bd-radar | Business Development Radar | cyan-700 | Active |
+| friend-crm | Friend Reconnection CRM | slate-500 | In Progress |
 | vsdx-transformer | Diagram Digitizer | indigo-700 | Active |
 | vsdx-translator | Diagram Translator | purple-700 | Active |
 | slack-kb-bot | Slack AI Knowledge Base | sky-700 | Active |

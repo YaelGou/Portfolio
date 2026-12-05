@@ -527,7 +527,7 @@ const thumbnails: Record<string, (props: ThumbProps) => React.ReactElement> = {
   "karaoke-brain": KaraokeBrainThumb,
   "mv-app": MvAppThumb,
   journaling: JournalingThumb,
-  "cyclic-life": CyclicLifeThumb,
+  "rhythm-of-life": CyclicLifeThumb,
   "friend-crm": FriendCrmThumb,
   "vsdx-transformer": VsdxTransformerThumb,
   "vsdx-translator": VsdxTranslatorThumb,

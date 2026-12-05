@@ -66,7 +66,7 @@
 | 4 | Karaoke Brain | `karaoke-brain` | Purple/violet |
 | 5 | Retention Intelligence (MV App) | `mv-app` | Teal — described generically, no Mindvalley name |
 | 6 | Lifebook Journaling System | `journaling` | Warm brown/sienna — includes Obsidian Archive as a subsection |
-| 7 | Cyclic Life | `cyclic-life` | Rose/pink |
+| 7 | Rhythm of Life | `rhythm-of-life` | Rose/pink |
 
 **Excluded:** Conflict Fishbowl (placeholder only), AI Learning (not a standalone project), Obsidian Archive (folded into Journaling page).
 

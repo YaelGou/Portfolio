@@ -4,6 +4,51 @@ export const projects: Project[] = [
   // ── In Use (featured first) ────────────────────────────────────────────────
 
   {
+    slug: "rhythm-of-life",
+    name: "Rhythm of Life",
+    tagline: "A private, deeply customizable tracker for the patterns of your life.",
+    status: "active",
+    gif: "https://media.giphy.com/media/3oEjHNHGf0i6OIhJII/giphy.gif",
+    accent: {
+      border: "border-pink-500",
+      bg: "bg-pink-900/30",
+      text: "text-pink-300",
+      badge: "bg-pink-900/40 text-pink-300",
+      dot: "bg-pink-500",
+      cardBg: "bg-pink-950",
+    },
+    description: `I wanted a tool that lets me see patterns I might have missed. I know well enough when my head will hurt — what I want to understand is why on some weeks talking to people is so much harder, or why the same task feels light one day and impossible the next.
+
+Rhythm of Life is a fully customizable daily logging app for iPhone. You define what you track and how — your cycle, symptoms, mood, sleep, habits, or anything of your own — and the app stays out of the way and collects. Over time, patterns surface that a calendar simply can't show you.
+
+Everything stays on the phone. There is no account, no server, and no analytics. If you want an AI read of your data, you bring your own key, choose what to send, and confirm before anything leaves the device.`,
+    features: [
+      "Fully customizable tracking: you define the categories, items, and input types — not locked to someone else's idea of what matters",
+      "Pattern analytics across your cycle — surfaces correlations you wouldn't have noticed otherwise",
+      "Period tracking with cycle phase estimates and confidence labels",
+      "On-device database: no account, no cloud, no analytics — deleting the app deletes everything",
+      "Opt-in AI insights with your own OpenAI or Anthropic key — you choose summary or full data and confirm each time; the key lives in the device keychain",
+      "JSON export whenever you want your data somewhere else",
+    ],
+    techStack: [
+      { name: "Expo + React Native + TypeScript", reason: "Single codebase for iOS and Android; TypeScript ensures correctness in cycle phase calculations" },
+      { name: "SQLite (local)", reason: "All data stays on-device — no account required, no cloud dependency" },
+      { name: "AI provider abstraction", reason: "Works with the user's own OpenAI or Anthropic key, called directly from the device — the developer never sees the data" },
+    ],
+    skills: [
+      "Offline-first mobile architecture with local SQLite",
+      "Custom input type system for flexible, structured data capture",
+      "Cycle phase estimation and deterministic analytics",
+      "Privacy-first data architecture (local-only, bring-your-own-key AI)",
+      "Cross-platform mobile development with Expo",
+      "Shipping an iOS app through TestFlight",
+    ],
+    links: { live: "https://testflight.apple.com/join/YAkzgzqH" },
+    progress: "In private use on iPhone and open to testers via TestFlight.",
+    cardSkills: ["Expo", "React Native", "SQLite"],
+  },
+
+  {
     slug: "karaoke-brain",
     name: "Karaoke Brain",
     tagline: "A mood-organized song manager so you always know what to sing next.",
@@ -179,47 +224,6 @@ The result is a journaling practice that feels coherent: every day connects to e
     links: {},
     progress: "Core system complete and in daily use. Templates evolve alongside the practice. The archival utility runs periodically to keep the vault clean and navigable.",
     cardSkills: ["Obsidian", "Templater", "DataviewJS"],
-  },
-
-  {
-    slug: "friend-crm",
-    name: "Friend Reconnection CRM",
-    tagline: "A personal CLI that keeps your most important friendships from quietly fading.",
-    status: "active",
-    gif: "https://media.giphy.com/media/3o72EVymX8u70s22mQ/giphy.gif",
-    accent: {
-      border: "border-slate-500",
-      bg: "bg-slate-800/50",
-      text: "text-slate-300",
-      badge: "bg-slate-800 text-slate-400",
-      dot: "bg-slate-500",
-      cardBg: "bg-slate-900",
-    },
-    description: `I care about maintaining friendships, but the busyness of daily life means weeks become months before I reach out to people I genuinely want to stay close with. Most CRM tools are built for sales pipelines — they're overkill for friendship and miss the point entirely.
-
-I wanted something minimal: a CLI I could run from the terminal, see who I'm overdue to contact, and come away with a message I'd actually want to send. Not a template — a real message, grounded in what's currently happening in my life and what I know about each friend.`,
-    features: [
-      "Track friends with custom contact frequencies (weekly, monthly, quarterly, and more)",
-      "Shows who you're overdue to contact and by how long",
-      "Prompts you for what's new in your life before generating each message",
-      "OpenAI generates personalized, non-generic message drafts grounded in your context",
-      "Data stored in Excel files — portable and editable outside the tool",
-      "Scheduling logic handles irregular contact patterns without false alarms",
-    ],
-    techStack: [
-      { name: "TypeScript + Node.js", reason: "Type-safe CLI — strong typing catches scheduling logic errors before they cause missed contacts" },
-      { name: "OpenAI GPT-4", reason: "Generates personalized messages based on friend context and what's new in your life" },
-      { name: "Excel (xlsx)", reason: "Portable, human-readable storage — editable directly without needing the tool" },
-    ],
-    skills: [
-      "CLI UX design — conversational prompts that feel natural, not robotic",
-      "AI-assisted personalization at the individual level",
-      "Scheduling algorithm design for irregular contact frequencies",
-      "Data portability design (Excel-first, tool-agnostic storage)",
-    ],
-    links: {},
-    progress: "Active and in personal use. Potential future additions: email/WhatsApp integration, contact notes history.",
-    cardSkills: ["TypeScript", "OpenAI GPT-4", "Node.js"],
   },
 
   {
@@ -478,51 +482,133 @@ I built this as an interactive guided module on the Clearer Thinking platform. I
     cardSkills: ["Clearer Thinking", "Guided Track", "ChatGPT"],
   },
 
+  {
+    slug: "quote-agent",
+    name: "Quote Creator Agent",
+    tagline: "Turns a client-briefing PDF into a complete, template-based quote in about ten minutes.",
+    status: "active",
+    accent: {
+      border: "border-orange-500",
+      bg: "bg-orange-900/30",
+      text: "text-orange-300",
+      badge: "bg-orange-900/40 text-orange-300",
+      dot: "bg-orange-500",
+      cardBg: "bg-orange-950",
+    },
+    description: `At a consulting firm, every client meeting ends in a Lucidchart board full of what was discussed: scope, workshops, participants, formats, timing. Turning that into a quote meant re-reading the board and filling in an Excel template by hand — an hour to an hour and a half each time, with the same small decisions made over and over.
+
+I built an agent in Langdock, reachable from Slack, that does the filling-in. You hand it the exported briefing PDF and it works through the template. The pricing logic already lives in the template, so the agent is deliberately kept to the two judgements a person had to make anyway: how many days each piece of work takes, and which ancillary costs apply.
+
+When the briefing doesn't say something the quote needs, the agent asks instead of guessing. A quote now takes about ten minutes.`,
+    features: [
+      "Reads the Lucidchart PDF export of the client meeting — no re-typing of the briefing",
+      "Fills the firm's existing Excel quote template rather than inventing a format",
+      "Estimates days per work package from what was discussed",
+      "Selects the ancillary cost lines that apply to this engagement",
+      "Asks the user for anything the briefing doesn't cover — never guesses at missing scope",
+      "Runs inside Slack — no new tool for consultants to learn",
+    ],
+    techStack: [
+      { name: "Langdock", reason: "Agent runtime with document reading and file output — no custom infrastructure to host or maintain" },
+      { name: "Slack", reason: "Where the consultants already work; the agent is one message away after a client meeting" },
+      { name: "Excel template", reason: "Pricing rules stay in the spreadsheet under human control — the agent fills cells, it doesn't own the pricing" },
+    ],
+    skills: [
+      "Human-in-the-loop agent design (ask, don't guess)",
+      "Structured extraction from unstructured meeting documents",
+      "Scoping a model to the judgements it's good at and nothing more",
+      "Process redesign measured in minutes saved per quote",
+      "Prompt design for consistent, template-constrained output",
+    ],
+    links: {},
+    progress: "In daily use. Quotes went from 60–90 minutes to about 10.",
+    cardSkills: ["Langdock", "Slack", "Excel"],
+  },
+
+  {
+    slug: "bd-radar",
+    name: "Business Development Radar",
+    tagline: "Agent-driven market monitoring that makes business development proactive instead of an afterthought.",
+    status: "active",
+    accent: {
+      border: "border-cyan-500",
+      bg: "bg-cyan-900/30",
+      text: "text-cyan-300",
+      badge: "bg-cyan-900/40 text-cyan-300",
+      dot: "bg-cyan-500",
+      cardBg: "bg-cyan-950",
+    },
+    description: `In consulting, business development competes with client work and usually loses. Everyone means to keep an eye on the blockbusters, indications, and companies that matter to them — and nobody has the time to do it on a schedule.
+
+I built a set of Langdock workflows that take that job over. You fill in a short form: what you want watched, which sources you trust if you have a preference, and how often you want to hear about it. That lands in Airtable. A workflow checks each watch against when it last ran, searches for what's new, and posts a summary to Slack through Langdock's integration.
+
+The point isn't the search. It's that the agent now brings opportunities to the team on a cadence, so business development stops being something people have to remember to do.`,
+    features: [
+      "A short form captures each person's interests, preferred sources, and cadence",
+      "Airtable stores every watch and its schedule — no database to run",
+      "The workflow works out what's due by checking when each watch last ran",
+      "General web search by default; user-chosen sources when they matter more",
+      "Digests delivered where the team already reads: Slack",
+      "Built end to end — form, storage, scheduling logic, search, and delivery",
+    ],
+    techStack: [
+      { name: "Langdock workflows", reason: "Scheduled, multi-step agent runs with built-in search and Slack delivery — no server to host" },
+      { name: "Airtable", reason: "Form intake and state in one place — each watch's settings and last-run date live in a table anyone can inspect" },
+      { name: "Slack", reason: "Delivery into the channel the business-development conversation already happens in" },
+    ],
+    skills: [
+      "Scheduled agent orchestration",
+      "State tracking without a backend (last-run logic over Airtable)",
+      "Turning a one-off chat task into a recurring service",
+      "Designing agent output people actually read in Slack",
+      "Low-code workflow design for a non-technical team",
+    ],
+    links: {},
+    progress: "Live and running on the team's chosen cadences.",
+    cardSkills: ["Langdock", "Airtable", "Slack"],
+  },
+
   // ── In Progress (featured first) ──────────────────────────────────────────
 
   {
-    slug: "cyclic-life",
-    name: "Cyclic Life",
-    tagline: "A private, beautifully customizable cycle tracking app built for nuance.",
-    status: "active",
-    gif: "https://media.giphy.com/media/3oEjHNHGf0i6OIhJII/giphy.gif",
+    slug: "friend-crm",
+    name: "Friend Reconnection CRM",
+    tagline: "A personal CLI that keeps your most important friendships from quietly fading.",
+    status: "early-stage",
+    gif: "https://media.giphy.com/media/3o72EVymX8u70s22mQ/giphy.gif",
     accent: {
-      border: "border-pink-500",
-      bg: "bg-pink-900/30",
-      text: "text-pink-300",
-      badge: "bg-pink-900/40 text-pink-300",
-      dot: "bg-pink-500",
-      cardBg: "bg-pink-950",
+      border: "border-slate-500",
+      bg: "bg-slate-800/50",
+      text: "text-slate-300",
+      badge: "bg-slate-800 text-slate-400",
+      dot: "bg-slate-500",
+      cardBg: "bg-slate-900",
     },
-    description: `I wanted a tool that lets me see patterns I might have missed. I know well enough when my head will hurt — what I want to understand is why on some weeks talking to people is so much harder, or why the same task feels light one day and impossible the next.
+    description: `I care about maintaining friendships, but the busyness of daily life means weeks become months before I reach out to people I genuinely want to stay close with. Most CRM tools are built for sales pipelines — they're overkill for friendship and miss the point entirely.
 
-Cyclic Life is a fully customizable daily logging tool. You define what you track and how — the app stays out of the way and just collects. Over time, patterns surface across your cycle that a calendar simply can't show you.
-
-All data lives on-device by default. No account, no cloud, nothing leaves your phone.`,
+I wanted something minimal: a CLI I could run from the terminal, see who I'm overdue to contact, and come away with a message I'd actually want to send. Not a template — a real message, grounded in what's currently happening in my life and what I know about each friend.`,
     features: [
-      "Fully customizable tracking: you define the categories, items, and input types — not locked to someone else's idea of what matters",
-      "Pattern analytics across your cycle — surfaces correlations you wouldn't have noticed otherwise",
-      "Period tracking with cycle phase estimates and confidence labels",
-      "Offline-first: all data on-device, no account or cloud required",
-      "Optional AI observations using your own key — your health data stays yours",
+      "Track friends with custom contact frequencies (weekly, monthly, quarterly, and more)",
+      "Shows who you're overdue to contact and by how long",
+      "Prompts you for what's new in your life before generating each message",
+      "OpenAI generates personalized, non-generic message drafts grounded in your context",
+      "Data stored in Excel files — portable and editable outside the tool",
+      "Scheduling logic handles irregular contact patterns without false alarms",
     ],
     techStack: [
-      { name: "Expo + React Native + TypeScript", reason: "Single codebase for iOS and Android; TypeScript ensures correctness in cycle phase calculations" },
-      { name: "SQLite (local)", reason: "All data stays on-device by default — no account required, no cloud dependency" },
-      { name: "Supabase (optional)", reason: "Available for users who want to sync across devices or keep an encrypted backup" },
-      { name: "AI provider abstraction", reason: "Supports built-in cloud mode, user API key, or custom OpenAI-compatible endpoint — privacy-preserving by design" },
+      { name: "TypeScript + Node.js", reason: "Type-safe CLI — strong typing catches scheduling logic errors before they cause missed contacts" },
+      { name: "OpenAI GPT-4", reason: "Generates personalized messages based on friend context and what's new in your life" },
+      { name: "Excel (xlsx)", reason: "Portable, human-readable storage — editable directly without needing the tool" },
     ],
     skills: [
-      "Offline-first mobile architecture with local SQLite",
-      "Custom input type system for flexible, structured data capture",
-      "Cycle phase estimation and deterministic analytics",
-      "AI provider abstraction layer (multi-endpoint support)",
-      "Cross-platform mobile development with Expo",
-      "Privacy-first data architecture (local-first, optional sync)",
+      "CLI UX design — conversational prompts that feel natural, not robotic",
+      "AI-assisted personalization at the individual level",
+      "Scheduling algorithm design for irregular contact frequencies",
+      "Data portability design (Excel-first, tool-agnostic storage)",
     ],
     links: {},
-    progress: "Complete and in personal use.",
-    cardSkills: ["Expo", "React Native", "SQLite"],
+    progress: "The friendship loop works, but I'm looking for the use case this should grow into before building further.",
+    cardSkills: ["TypeScript", "OpenAI GPT-4", "Node.js"],
   },
 
   {
